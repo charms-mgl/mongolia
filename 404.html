@@ -1,92 +1,95 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Charms Mongolia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f8f6f3; --ink:#111; --muted:#6f6a66; --line:#d9d3cd; --black:#0c0c0c;
-  --serif:'Playfair Display','Times New Roman',serif; --sans:'Inter',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;
-  display:grid;
-  place-items:center;
-  padding:24px;
-  font-family:var(--sans);
-  color:var(--ink);
-  -webkit-font-smoothing:antialiased;
-  background:
-    radial-gradient(120% 80% at 15% 0%,rgba(255,255,255,.9),transparent 55%),
-    radial-gradient(90% 70% at 100% 100%,rgba(255,255,255,.75),transparent 60%),
-    repeating-linear-gradient(115deg,rgba(0,0,0,.025) 0 14px,rgba(255,255,255,.07) 14px 30px),
-    linear-gradient(135deg,#efe9e4,#d9cfc8 55%,#eee8e3);
-}
-.box{
-  width:100%;
-  max-width:460px;
-  background:rgba(248,246,243,.92);
-  backdrop-filter:blur(8px);
-  border:1px solid var(--line);
-  border-radius:24px;
-  padding:36px 28px;
-  text-align:center;
-  box-shadow:0 16px 36px rgba(0,0,0,.08);
-}
-.code{
-  font-family:var(--serif);
-  font-size:clamp(64px,18vw,96px);
-  font-weight:500;
-  line-height:1;
-  letter-spacing:-1px;
-}
-.brand{
-  margin-top:8px;
-  font-family:var(--serif);
-  font-size:20px;
-  letter-spacing:.4px;
-}
-hr{
-  border:0;
-  border-top:1px solid var(--line);
-  width:120px;
-  margin:18px auto;
-}
-p{
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.6;
-  margin-bottom:24px;
-}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  background:var(--black);
-  color:#fff;
-  border-radius:999px;
-  padding:13px 26px;
-  font-size:15px;
-  font-weight:500;
-  text-decoration:none;
-  transition:transform .15s ease, opacity .15s ease;
-}
-.btn:hover{opacity:.9;transform:translateY(-1px)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Хуудас олдсонгүй | Asar Sport Mongolia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+  </style>
 </head>
-<body>
-  <main class="box">
-    <div class="code">404</div>
-    <div class="brand">Charms Mongolia</div>
-    <hr>
-    <p>Уучлаарай, таны хайсан хуудас олдсонгүй эсвэл хандах боломжгүй байна.</p>
-    <a class="btn" href="./">Нүүр хуудас руу буцах →</a>
+<body class="min-h-screen bg-white text-zinc-900 flex flex-col justify-between">
+
+  <!-- Дээд хэсэг -->
+  <header class="border-b border-zinc-100 px-4 h-14 flex items-center justify-between max-w-4xl w-full mx-auto">
+    <a href="index.html" class="font-extrabold text-sm tracking-tight text-zinc-900">
+      Asar Sport <span class="text-red-600">Mongolia</span>
+    </a>
+    <a href="index.html" class="text-xs font-semibold text-zinc-600 hover:text-zinc-900 transition">
+      Нүүр хуудас →
+    </a>
+  </header>
+
+  <!-- Төв 404 хэсэг -->
+  <main class="max-w-md w-full mx-auto px-4 py-12 text-center space-y-6">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-900 text-white font-black text-lg shadow-xs">
+      404
+    </div>
+
+    <div class="space-y-2">
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900">
+        Хуудас олдсонгүй
+      </h1>
+      <p class="text-xs sm:text-sm text-zinc-500 leading-relaxed">
+        Таны хайсан хаяг байхгүй эсвэл хандах эрх хязгаарлагдсан байна.
+      </p>
+      <p id="attempted-path" class="text-[11px] font-mono text-zinc-400 bg-zinc-50 border border-zinc-100 rounded-lg py-1.5 px-3 inline-block max-w-full truncate"></p>
+    </div>
+
+    <!-- Хэрэв хэн нэгэн нэвтрэх маягт бөглөхийг оролдвол (жишээ нь форм/код оролдлого) -->
+    <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 text-left space-y-3">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+        Хандалтын бүртгэл
+      </div>
+      <p class="text-xs text-zinc-600 leading-relaxed">
+        Энэ хаяг руу хандсан оролдлого системд тэмдэглэгдлээ.
+      </p>
+      <div class="flex items-center gap-2 pt-1">
+        <a href="index.html" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-bold transition">
+          Дэлгүүр рүү буцах
+        </a>
+        <button type="button" onclick="window.history.back()" class="py-2.5 px-4 rounded-xl bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-200 text-xs font-bold transition">
+          Буцах
+        </button>
+      </div>
+    </div>
   </main>
+
+  <!-- Доод хэсэг -->
+  <footer class="border-t border-zinc-100 py-5 px-4 text-center text-xs text-zinc-400">
+    © 2026 Asar Sport Mongolia
+  </footer>
+
+  <script>
+    const INTRUSION_LOG_KEY = 'asar_intrusion_attempts_v1';
+
+    (function logVisitAttempt() {
+      const path = window.location.pathname + window.location.search;
+      const ref = document.referrer || 'Шууд хандалт';
+      const now = new Date().toLocaleString('mn-MN');
+
+      const pathEl = document.getElementById('attempted-path');
+      if (pathEl) {
+        pathEl.textContent = path || '/';
+      }
+
+      try {
+        const logs = JSON.parse(localStorage.getItem(INTRUSION_LOG_KEY) || '[]');
+        logs.unshift({
+          id: Date.now(),
+          path: path || '/',
+          referrer: ref,
+          userAgent: navigator.userAgent.slice(0, 90),
+          time: now
+        });
+        // Хамгийн сүүлийн 100 оролдлогыг хадгална
+        localStorage.setItem(INTRUSION_LOG_KEY, JSON.stringify(logs.slice(0, 100)));
+      } catch (err) {
+        // Storage blocked fallback
+      }
+    })();
+  </script>
 </body>
 </html>

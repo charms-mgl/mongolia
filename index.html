@@ -1,715 +1,1011 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Charms Mongolia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f8f6f3; --ink:#111; --muted:#6f6a66; --line:#d9d3cd; --card:#ece6e1; --black:#0c0c0c;
-  --serif:'Playfair Display','Times New Roman',serif; --sans:'Inter',system-ui,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(248,246,243,.94);backdrop-filter:blur(8px);padding-top:10px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 10px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand svg{width:50px;height:46px}
-.brand .sep{width:1px;height:36px;background:var(--ink)}
-.brand .name{font-family:var(--serif);line-height:.95}
-.brand .name b{display:block;font-weight:500;font-size:25px;letter-spacing:.2px}
-.brand .name span{display:block;font-size:14px;letter-spacing:2px;margin-left:24px;margin-top:2px}
-.icon-btn{width:40px;height:40px;display:grid;place-items:center;position:relative}
-.icon-btn svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.bar{display:flex;align-items:center;gap:12px;padding-bottom:12px}
-.search{flex:1;display:flex;align-items:center;gap:10px;background:#ebe7e3;border-radius:999px;padding:0 16px;height:46px;border:1px solid #e1dbd5}
-.search svg{width:22px;height:22px;fill:none;stroke:#77716c;stroke-width:1.8;stroke-linecap:round}
-.search input{flex:1;background:none;border:0;outline:0;font:inherit;font-size:16px;color:var(--ink);min-width:0}
-.search input::placeholder{color:#8a847f}
-.badge{position:absolute;top:-2px;right:-4px;min-width:21px;height:21px;border-radius:999px;background:var(--black);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px}
-
-/* satin */
-.satin{background:
-  radial-gradient(120% 80% at 15% 0%,rgba(255,255,255,.9),transparent 55%),
-  radial-gradient(90% 70% at 100% 100%,rgba(255,255,255,.75),transparent 60%),
-  repeating-linear-gradient(115deg,rgba(0,0,0,.025) 0 14px,rgba(255,255,255,.07) 14px 30px),
-  linear-gradient(135deg,#efe9e4,#d9cfc8 55%,#eee8e3);}
-
-/* hero */
-.hero{position:relative;border-radius:0;overflow:hidden;margin:0 -18px}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:300px;padding:0 22px;gap:14px}
-.slide h2{font-family:var(--serif);font-weight:500;line-height:.95;font-size:clamp(34px,9vw,72px)}
-.slide h2 small{display:block;font-size:.62em;margin-top:6px;margin-left:.45em}
-.slide hr{border:0;border-top:1px solid #222;width:min(100%,260px);margin:14px 0 12px}
-.slide p{font-family:var(--serif);font-style:italic;font-size:clamp(16px,4.3vw,24px);color:#222}
-.cta{display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--black);color:#fff;border-radius:999px;padding:12px 24px;font-weight:500;font-size:16px}
-.slide .art{height:100%;display:grid;place-items:center;padding:14px 0;min-height:240px}
-.slide .art svg{width:100%;max-height:290px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.22))}
-.slide .art img{display:block;width:100%;max-width:340px;height:250px;border-radius:20px;object-fit:cover;box-shadow:0 14px 24px rgba(0,0,0,.18)}
-.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:12px}
-.dots button{width:13px;height:13px;border-radius:50%;background:#bdb6b0;transition:.2s}
-.dots button.on{background:var(--black)}
-.arrow{display:none;position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);place-items:center;font-size:20px}
-.arrow.l{left:14px}.arrow.r{right:14px}
-
-/* sections */
-.title{display:flex;align-items:center;gap:18px;margin:34px 0 20px}
-.title:before,.title:after{content:"";flex:1;height:1px;background:#2a2a2a}
-.title h3{font-weight:500;font-size:clamp(26px,6vw,34px);letter-spacing:.3px}
-.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.cat{position:relative;aspect-ratio:1.42/1;border-radius:20px;overflow:hidden;text-align:left;display:block;width:100%;transition:transform .2s}
-.cat:hover{transform:translateY(-2px)}
-.cat svg.art{position:absolute;inset:0;width:100%;height:100%;padding:6% 12% 22%}
-.cat .lbl{position:absolute;left:18px;bottom:14px;font-size:clamp(17px,4.2vw,20px);font-weight:500;text-shadow:0 1px 0 rgba(255,255,255,.4)}
-.cat .go{position:absolute;right:14px;bottom:12px;width:38px;height:38px;border:1.6px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:18px}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 8px}
-.trust div{display:flex;align-items:center;gap:10px;justify-content:center;font-size:clamp(14px,3.6vw,17px);line-height:1.25;padding:6px 4px;border-left:1px solid #bdb7b1}
-.trust div:first-child{border-left:0}
-.trust svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-
-/* products */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.prod{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #eee8e3;display:flex;flex-direction:column}
-.prod .img{aspect-ratio:1/1;position:relative}
-.prod .img svg{position:absolute;inset:0;width:100%;height:100%;padding:10%}
-.prod .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.prod .nm{font-weight:500;font-size:15px;line-height:1.3}
-.prod .ct{font-size:12px;color:var(--muted)}
-.prod .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
-.prod .pr{font-family:var(--serif);font-size:19px;font-weight:600}
-.add{background:var(--black);color:#fff;border-radius:999px;font-size:14px;padding:8px 14px;font-weight:500}
-.add:active{transform:scale(.96)}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid #cfc8c2;border-radius:999px;padding:8px 16px;font-size:14px;background:#fff}
-.chip.on{background:var(--black);color:#fff;border-color:var(--black)}
-
-footer{margin-top:50px;padding:30px 0 40px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
-footer .f-brand{font-family:var(--serif);font-size:24px;color:var(--ink);margin-bottom:6px}
-
-/* drawers */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:40}
-.scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;width:min(420px,92vw);background:var(--bg);z-index:50;transition:transform .3s;display:flex;flex-direction:column}
-.drawer.right{right:0;transform:translateX(100%)}
-.drawer.left{left:0;transform:translateX(-100%)}
-.drawer.on{transform:none}
-.d-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:24px}
-.d-body{flex:1;overflow:auto;padding:16px 20px}
-.d-foot{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.menu a,.menu button{display:block;width:100%;text-align:left;padding:15px 2px;border-bottom:1px solid var(--line);font-size:18px}
-.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.line .th{width:64px;height:64px;border-radius:12px;position:relative;overflow:hidden}
-.line .th svg{position:absolute;inset:0;width:100%;height:100%;padding:6px}
-.line .n{font-size:14px;font-weight:500}.line .p{font-size:13px;color:var(--muted);margin-top:2px}
-.qty{display:flex;align-items:center;gap:8px;margin-top:6px}
-.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #bdb6b0;line-height:1}
-.total{display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:12px}
-.btn{display:block;width:100%;background:var(--black);color:#fff;border-radius:999px;padding:14px;font-weight:500;font-size:16px;text-align:center}
-.btn.alt{background:none;color:var(--ink);border:1px solid var(--ink);margin-top:8px}
-.field{display:block;margin-bottom:12px;font-size:13px;color:var(--muted)}
-.field input,.field textarea{display:block;width:100%;margin-top:4px;border:1px solid #d3ccc6;background:#fff;border-radius:12px;padding:11px 12px;font:inherit;font-size:16px;color:var(--ink)}
-.note{font-size:13px;color:var(--muted);line-height:1.5;margin:10px 0}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--black);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.3s;z-index:70;pointer-events:none;white-space:nowrap}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-.pay{background:#fff;border:1px solid #e3ddd7;border-radius:14px;padding:14px;margin-bottom:12px;font-size:15px;line-height:1.7}
-.pay > b:first-child{font-family:var(--serif);font-size:18px;display:block;margin-bottom:4px}
-.pay b{font-family:var(--sans);font-weight:600;letter-spacing:.3px}
-.pay .btn.alt{margin-top:10px;padding:10px;font-size:15px}
-.up{display:block;border:1.5px dashed #a59d96;border-radius:12px;padding:16px;text-align:center;margin-top:8px;cursor:pointer;font-size:15px}
-.rec{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:12px;margin-top:10px;background:#eee}
-.ord{white-space:pre-wrap;font:14px/1.6 var(--sans);background:#fff;border:1px solid #e3ddd7;border-radius:12px;padding:12px;margin-top:12px}
-.copy{text-align:center;color:var(--muted);font-size:13px;line-height:1.5;padding:10px 90px 96px;max-width:1080px;margin:0 auto}
-.prod .img img,.d-img img,.line .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* cart: full screen */
-#cart{width:100vw;max-width:none}
-#cart .d-head,#cart .d-body,#cart .d-foot{padding-left:max(20px,calc((100vw - 640px)/2));padding-right:max(20px,calc((100vw - 640px)/2))}
-#cart .d-head{padding-top:max(18px,env(safe-area-inset-top))}
-#cart .line{grid-template-columns:84px 1fr auto}
-#cart .line .th{width:84px;height:84px}
-
-/* product detail */
-.prod a.img{display:block}
-.prod a.nm{display:block}
-.crumbs{font-size:15px;color:var(--muted);padding:22px 0 18px;line-height:1.6}
-.crumbs a{color:var(--muted)}
-.crumbs span{color:var(--ink)}
-.d-img{border-radius:22px;aspect-ratio:4/5;position:relative;overflow:hidden}
-.d-img svg{position:absolute;inset:0;width:100%;height:100%;padding:12%;filter:drop-shadow(0 16px 16px rgba(0,0,0,.22))}
-.d-brand{letter-spacing:.38em;color:#9a7b4f;font-size:15px;margin-top:28px;font-weight:500}
-.d-title{font-family:var(--serif);font-size:clamp(38px,10.5vw,60px);line-height:1.08;font-weight:600;margin:10px 0 8px}
-.d-price{font-family:var(--serif);font-size:clamp(32px,8.5vw,44px);color:#9a7b4f;margin-bottom:18px}
-.d-desc{color:var(--muted);line-height:1.6;font-size:16px;margin-bottom:22px}
-.d-actions{display:grid;gap:10px;max-width:420px}
-.d-actions .btn.alt{margin-top:0}
-.back{position:fixed;left:18px;bottom:calc(22px + env(safe-area-inset-bottom));height:62px;padding:0 24px 0 18px;border-radius:999px;background:var(--black);color:#fff;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.28)}
-.back b{font-size:32px;line-height:1;font-weight:400;margin-top:-4px}
-.chat{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--black);display:grid;place-items:center;z-index:30;box-shadow:0 8px 20px rgba(0,0,0,.28)}
-.chat svg{width:30px;height:30px}
-@media(min-width:720px){.d-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}.d-brand{margin-top:6px}}
-
-@media(min-width:720px){
-  .wrap{padding:0 28px}.hero{margin:0 -28px;border-radius:0}
-  .slide{min-height:420px;padding:0 70px}
-  .slide .art img{max-width:400px;height:320px}
-  .cats{grid-template-columns:repeat(3,1fr)}
-  .grid{grid-template-columns:repeat(4,1fr)}
-  .arrow{display:grid}
-  .brand .name b{font-size:32px}
-  .brand .name span{font-size:17px;margin-left:30px}
-  .brand svg{width:60px;height:55px}
-}
-@media(min-width:1120px){.hero{margin:0;border-radius:24px}}
-</style>
-</head>
-<body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="sv" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#cdd0d4"/>
-      <stop offset=".6" stop-color="#8f959b"/><stop offset=".8" stop-color="#e9ebed"/><stop offset="1" stop-color="#a9aeb3"/>
-    </linearGradient>
-    <radialGradient id="gm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e4e8ec"/><stop offset="1" stop-color="#b7bec5"/></radialGradient>
-    <g id="gem">
-      <circle r="30" fill="url(#sv)" stroke="#7d838a" stroke-width="1.5"/>
-      <polygon points="18.5,7.7 7.7,18.5 -7.7,18.5 -18.5,7.7 -18.5,-7.7 -7.7,-18.5 7.7,-18.5 18.5,-7.7" fill="url(#gm)" stroke="#9aa0a6"/>
-      <g stroke="#a6acb2" stroke-width="1"><path d="M0 0L18.5 7.7M0 0L7.7 18.5M0 0L-7.7 18.5M0 0L-18.5 7.7M0 0L-18.5 -7.7M0 0L-7.7 -18.5M0 0L7.7 -18.5M0 0L18.5 -7.7"/></g>
-      <polygon points="0,-9 9,0 0,9 -9,0" fill="#fff" opacity=".9"/>
-      <g fill="url(#sv)" stroke="#7d838a"><circle cx="21" cy="21" r="4"/><circle cx="-21" cy="21" r="4"/><circle cx="21" cy="-21" r="4"/><circle cx="-21" cy="-21" r="4"/></g>
-    </g>
-    <g id="petal">
-      <path d="M0 0C-20 -6 -30 -28 -16 -40C-8 -46 0 -38 0 -32C0 -38 8 -46 16 -40C30 -28 20 -6 0 0Z" fill="url(#sv)" stroke="#7d838a" stroke-width="1.5"/>
-      <g fill="#fff" stroke="#aab0b6" stroke-width=".8"><circle cx="-9" cy="-28" r="4"/><circle cx="9" cy="-28" r="4"/><circle cx="0" cy="-16" r="3.5"/><circle cx="0" cy="-27" r="2.5"/></g>
-    </g>
-  </defs>
-
-  <symbol id="g-necklace" viewBox="0 0 200 240">
-    <path d="M52 0C58 92 84 122 100 130C116 122 142 92 148 0" fill="none" stroke="url(#sv)" stroke-width="3.2" stroke-dasharray="6 2.4" stroke-linecap="round"/>
-    <rect x="93" y="120" width="14" height="22" rx="6" fill="none" stroke="url(#sv)" stroke-width="4"/>
-    <g transform="translate(100 178)">
-      <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(135)"/>
-      <use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(315)"/>
-      <circle r="6" fill="url(#sv)" stroke="#7d838a"/>
-    </g>
-  </symbol>
-
-  <symbol id="g-ring" viewBox="0 0 200 160">
-    <ellipse cx="100" cy="92" rx="62" ry="40" fill="none" stroke="url(#sv)" stroke-width="18"/>
-    <ellipse cx="100" cy="92" rx="53" ry="32" fill="none" stroke="#6b7177" stroke-width="1"/>
-    <ellipse cx="100" cy="92" rx="71" ry="48" fill="none" stroke="#7d838a" stroke-width="1"/>
-    <ellipse cx="100" cy="92" rx="62" ry="40" fill="none" stroke="#575d63" stroke-width="3.5" stroke-dasharray="0 10" stroke-linecap="round"/>
-    <path d="M60 60C75 42 125 42 140 60" fill="none" stroke="#fff" stroke-width="3" opacity=".8" stroke-linecap="round"/>
-  </symbol>
-
-  <symbol id="g-bracelet" viewBox="0 0 200 160">
-    <path d="M10 118C50 36 150 36 190 118" fill="none" stroke="url(#sv)" stroke-width="10" stroke-dasharray="14 4" stroke-linecap="round"/>
-    <path d="M10 118C50 36 150 36 190 118" fill="none" stroke="#6b7177" stroke-width="2.4" stroke-dasharray="4 14" stroke-dashoffset="-5"/>
-    <rect x="76" y="44" width="48" height="17" rx="5" fill="url(#sv)" stroke="#6b7177" stroke-width="1.3"/>
-    <path d="M86 52.5h28" stroke="#6b7177" stroke-width="1.5" stroke-linecap="round"/>
-  </symbol>
-
-  <symbol id="g-earring" viewBox="0 0 200 130">
-    <use href="#gem" transform="translate(58 68) rotate(8)"/>
-    <use href="#gem" transform="translate(144 62) rotate(-6) scale(1.05)"/>
-  </symbol>
-
-  <symbol id="g-watch" viewBox="0 0 200 250">
-    <rect x="72" y="0" width="56" height="70" rx="6" fill="url(#sv)" stroke="#6b7177"/>
-    <rect x="72" y="180" width="56" height="70" rx="6" fill="url(#sv)" stroke="#6b7177"/>
-    <g stroke="#6b7177" stroke-width="1.2"><path d="M72 14h56M72 28h56M72 42h56M72 56h56M72 194h56M72 208h56M72 222h56M72 236h56"/></g>
-    <rect x="156" y="115" width="9" height="20" rx="3" fill="url(#sv)" stroke="#6b7177"/>
-    <circle cx="100" cy="125" r="62" fill="url(#sv)" stroke="#6b7177" stroke-width="1.5"/>
-    <circle cx="100" cy="125" r="53" fill="#1a1a1f" stroke="#aeb3b8" stroke-width="3"/>
-    <g stroke="#fff" stroke-width="2.4" stroke-linecap="round">
-      <path d="M100 77v8"/><path d="M100 165v8"/><path d="M52 125h8"/><path d="M140 125h8"/>
-      <path d="M100 77v8" transform="rotate(30 100 125)"/><path d="M100 77v8" transform="rotate(60 100 125)"/>
-      <path d="M100 77v8" transform="rotate(120 100 125)"/><path d="M100 77v8" transform="rotate(150 100 125)"/>
-      <path d="M100 77v8" transform="rotate(210 100 125)"/><path d="M100 77v8" transform="rotate(240 100 125)"/>
-      <path d="M100 77v8" transform="rotate(300 100 125)"/><path d="M100 77v8" transform="rotate(330 100 125)"/>
-    </g>
-    <path d="M100 125L100 98" stroke="#fff" stroke-width="3.4" stroke-linecap="round" transform="rotate(-55 100 125)"/>
-    <path d="M100 125L100 88" stroke="#fff" stroke-width="2.4" stroke-linecap="round" transform="rotate(62 100 125)"/>
-    <circle cx="100" cy="125" r="4" fill="#fff"/>
-  </symbol>
-
-  <symbol id="g-gift" viewBox="0 0 200 180">
-    <rect x="30" y="84" width="140" height="88" rx="4" fill="#1c1c1c"/>
-    <rect x="22" y="64" width="156" height="30" rx="4" fill="#2a2a2a"/>
-    <rect x="91" y="64" width="18" height="108" fill="#0a0a0a"/>
-    <path d="M100 64C62 14 28 34 48 56C64 72 90 68 100 64Z" fill="#0d0d0d" stroke="#4a4a4a" stroke-width="1.5"/>
-    <path d="M100 64C138 14 172 34 152 56C136 72 110 68 100 64Z" fill="#0d0d0d" stroke="#4a4a4a" stroke-width="1.5"/>
-    <circle cx="100" cy="64" r="9" fill="#151515" stroke="#555"/>
-    <path d="M30 90h140" stroke="#444" stroke-width="1"/>
-  </symbol>
-</svg>
-
-<header>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="#top" aria-label="Charms Mongolia">
-        <svg width="70" height="64" viewBox="0 0 70 64" aria-hidden="true">
-          <path d="M20 12l3-9 6 6 6-8 6 8 6-6 3 9z" fill="#111"/>
-          <circle cx="23" cy="3" r="1.6" fill="#111"/><circle cx="35" cy="1" r="1.6" fill="#111"/><circle cx="47" cy="3" r="1.6" fill="#111"/>
-          <text x="2" y="58" font-family="Playfair Display,serif" font-size="52" fill="#111">C</text>
-          <text x="26" y="60" font-family="Playfair Display,serif" font-size="40" font-weight="600" fill="#111">M</text>
-        </svg>
-        <span class="sep"></span>
-        <span class="name"><b>Charms</b><span>Mongolia</span></span>
-      </a>
-      <button class="icon-btn" id="openMenu" aria-label="Цэс"><svg viewBox="0 0 32 32"><path d="M4 9h24M4 16h24M4 23h24"/></svg></button>
-    </div>
-    <div class="bar">
-      <label class="search">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" type="search" placeholder="Хайх..." autocomplete="off">
-      </label>
-      <button class="icon-btn" id="openCart" aria-label="Сагс"><svg viewBox="0 0 32 32"><path d="M2 4h5l3.500 16.500h14.500l3-12H9"/><circle cx="12" cy="26" r="2"/><circle cx="23" cy="26" r="2"/></svg><span class="badge" id="count">0</span></button>
-    </div>
-  </div>
-</header>
-
-<main class="wrap" id="top">
-  <section class="hero satin" aria-label="Онцлох">
-    <div class="slides" id="slides"></div>
-    <button class="arrow l" id="prev" aria-label="Өмнөх">‹</button>
-    <button class="arrow r" id="next" aria-label="Дараах">›</button>
-    <div class="dots" id="dots"></div>
-  </section>
-
-  <div class="title"><h3 style="font-family:var(--sans)">Ангилал</h3></div>
-  <section class="cats" id="cats"></section>
-
-  <section class="trust" aria-label="Давуу тал">
-    <div><svg viewBox="0 0 48 48"><path d="M16 12h20v18H16zM36 18h6l4 5v7h-10"/><circle cx="23" cy="34" r="3.500"/><circle cx="40" cy="34" r="3.500"/><path d="M2 16h9M5 22h8M2 28h9"/></svg><span>Хурдан<br>хүргэлт</span></div>
-    <div><svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M16 24l6 6 11-12"/></svg><span>Чанарын<br>баталгаа</span></div>
-    <div><svg viewBox="0 0 48 48"><path d="M10 28v-6a14 14 0 0128 0v6"/><rect x="6" y="26" width="8" height="12" rx="3"/><rect x="34" y="26" width="8" height="12" rx="3"/><path d="M38 38c0 5-6 6-12 6"/></svg><span>24/7<br>Дэмжлэг</span></div>
-  </section>
-
-  <div class="title" id="products"><h3 id="ptitle">Шинэ бүтээгдэхүүн</h3></div>
-  <div class="chips" id="chips"></div>
-  <section class="grid" id="grid"></section>
-
-  <footer>
-    <div class="f-brand">Charms Mongolia</div>
-    <div>Shine in every detail</div>
-    <div id="contact" style="margin-top:10px"></div>
-  </footer>
-</main>
-
-<main class="wrap" id="detail" hidden></main>
-
-<div class="copy">© 2026 Charms Mongolia. Бүх эрх хуулиар хамгаалагдсан.</div>
-
-<a class="chat" id="chat" href="#" aria-label="Messenger">
-  <svg viewBox="0 0 24 24"><path d="M12 2.500C6.700 2.500 2.500 6.500 2.500 11.600c0 2.800 1.300 5.300 3.400 7v3l3.100-1.700c.9.250 1.900.4 3 .4 5.300 0 9.500-4 9.500-9.100S17.300 2.500 12 2.500z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.500 14.200l3.500-3.800 2.400 2.200 3.500-2.800-3.600 4-2.400-2.200z" fill="#fff"/></svg>
-</a>
-
-<div class="scrim" id="scrim"></div>
-
-<aside class="drawer left" id="menu" aria-label="Цэс">
-  <div class="d-head"><span>Цэс</span><button id="closeMenu" aria-label="Хаах">✕</button></div>
-  <nav class="d-body menu" id="menuList"></nav>
-</aside>
-
-<aside class="drawer right" id="cart" aria-label="Сагс">
-  <div class="d-head"><span id="cartTitle">Сагс</span><button id="closeCart" aria-label="Хаах">✕</button></div>
-  <div class="d-body" id="cartBody"></div>
-  <div class="d-foot" id="cartFoot"></div>
-</aside>
-
-<div class="toast" id="toast"></div>
-
-<script>
-(() => {
-  const CONFIG = { phone: "", facebook: "", instagram: "", bank: "", account: "428025046", accountName: "Б.Тэмүүжин" };
-
-  const CATS = [
-    { id:"necklace", name:"Гинж & Зүүлт", art:"g-necklace", vb:"0 0 200 240" },
-    { id:"ring",     name:"Бөгж",         art:"g-ring",     vb:"0 0 200 160" },
-    { id:"bracelet", name:"Браслет",      art:"g-bracelet", vb:"0 0 200 160" },
-    { id:"earring",  name:"Ээмэг",        art:"g-earring",  vb:"0 0 200 130" },
-    { id:"watch",    name:"Цаг",          art:"g-watch",    vb:"0 0 200 250" },
-    { id:"gift",     name:"Подарк багц",  art:"g-gift",     vb:"0 0 200 180" }
-  ];
-  const DEF_HERO = [
-    { id:1, title:"Charms", sub:"Mongolia", text:"Shine in every detail", cat:"all", art:"g-necklace", vb:"0 0 200 240", img:"" },
-    { id:2, title:"Мөнхийн", sub:"бөгж", text:"Хэвээрээ гялалзана", cat:"ring", art:"g-ring", vb:"0 0 200 160", img:"" },
-    { id:3, title:"Болор", sub:"ээмэг", text:"Нүд булаам гэрэл", cat:"earring", art:"g-earring", vb:"0 0 200 130", img:"" },
-    { id:4, title:"Гинжэн", sub:"браслет", text:"Гар бүрт өөрийн өнгө", cat:"bracelet", art:"g-bracelet", vb:"0 0 200 160", img:"" }
-  ];
-  let HERO = DEF_HERO.map(h => ({...h}));
-
-  const DEF_PRODUCTS = [
-    { id:1, cat:"necklace", name:"Дөрвөн навчит гүнж", price:89000 },
-    { id:2, cat:"ring",     name:"Сүлжмэл хээтэй бөгж", price:59000 },
-    { id:3, cat:"bracelet", name:"Гинжэн браслет", price:69000 },
-    { id:4, cat:"earring",  name:"Болор ээмэг", price:79000 },
-    { id:5, cat:"watch",    name:"Мөнгөн цаг", price:189000 },
-    { id:6, cat:"gift",     name:"Подарк багц", price:120000 },
-    { id:7, cat:"necklace", name:"Азын навчит зүүлт", price:75000 },
-    { id:8, cat:"ring",     name:"Мөнхийн бөгж", price:65000 }
-  ];
-  let PRODUCTS = DEF_PRODUCTS.map(p => ({...p}));
-
-  const $ = s => document.querySelector(s);
-  const fmt = n => Number(n || 0).toLocaleString("en-US") + "₮";
-  const catOf = id => CATS.find(c => c.id === id) || CATS[0];
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const artSvg = c => `<svg viewBox="${c.vb}" aria-hidden="true"><use href="#${c.art}"/></svg>`;
-  const artOf = p => p && p.img ? `<img src="${p.img}" alt="${esc(p.name)}">` : artSvg(catOf(p && p.cat));
-
-  let state = { cat:"all", q:"", cart:{} };
-  try { const s = JSON.parse(localStorage.getItem("cm-cart")||"{}"); if (s && typeof s==="object") state.cart = s; } catch(e){}
-  const save = () => { try { localStorage.setItem("cm-cart", JSON.stringify(state.cart)); } catch(e){} };
-
-  const slides = $("#slides"), dots = $("#dots");
-  let cur = 0;
-  function renderHero(){
-    slides.innerHTML = HERO.map(h => {
-      const def = DEF_HERO.find(x => x.id === h.id) || DEF_HERO[0];
-      const hasImg = typeof h.img === "string" && h.img.trim().length > 0;
-      const artHtml = hasImg
-        ? `<img src="${esc(h.img.trim())}" alt="${esc(h.title || "")} ${esc(h.sub || "")}">`
-        : `<svg viewBox="${h.vb || def.vb}" aria-hidden="true"><use href="#${h.art || def.art}"/></svg>`;
-      return `
-        <div class="slide">
-          <div>
-            <h2>${esc(h.title)}${h.sub ? `<small>${esc(h.sub)}</small>` : ""}</h2>
-            <hr>
-            <p>${esc(h.text)}</p>
-            <a class="cta" href="#products" data-cat="${esc(h.cat || "all")}">Shop Now →</a>
-          </div>
-          <div class="art">${artHtml}</div>
-        </div>`;
-    }).join("");
-    dots.innerHTML = HERO.map((_,i)=>`<button aria-label="Слайд ${i+1}" data-i="${i}"></button>`).join("");
-    if(dots.children[0]) dots.children[0].classList.add("on");
-    cur = 0;
-    slides.scrollLeft = 0;
-  }
-
-  $("#cats").innerHTML = CATS.map(c => `
-    <button class="cat satin" data-cat="${c.id}">
-      <svg class="art" viewBox="${c.vb}" style="filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))"><use href="#${c.art}"/></svg>
-      <span class="lbl">${c.name}</span><span class="go">→</span>
-    </button>`).join("");
-
-  function renderChips(){
-    const all = [{id:"all",name:"Бүгд"}, ...CATS];
-    $("#chips").innerHTML = all.map(c => `<button class="chip ${state.cat===c.id?"on":""}" data-cat="${c.id}">${c.name}</button>`).join("");
-  }
-
-  function renderGrid(){
-    const q = state.q.trim().toLowerCase();
-    const list = PRODUCTS.filter(p => (state.cat==="all"||p.cat===state.cat) && (!q || String(p.name).toLowerCase().includes(q) || catOf(p.cat).name.toLowerCase().includes(q)));
-    $("#ptitle").textContent = state.cat==="all" && !q ? "Шинэ бүтээгдэхүүн" : (q ? "Хайлтын илэрц" : catOf(state.cat).name);
-    $("#grid").innerHTML = list.length ? list.map(prodCard).join("") : `<div class="empty">Илэрц олдсонгүй</div>`;
-    renderChips();
-  }
-
-  const cartItems = () => Object.entries(state.cart).map(([id,qty]) => ({p:PRODUCTS.find(x=>x.id==id), qty})).filter(x=>x.p && x.qty>0);
-  function renderCart(){
-    const items = cartItems();
-    const n = items.reduce((a,x)=>a+x.qty,0), sum = items.reduce((a,x)=>a+x.qty*x.p.price,0);
-    $("#count").textContent = n;
-    $("#cartTitle").textContent = "Сагс";
-    if(!items.length){
-      $("#cartBody").innerHTML = `<p class="empty" style="padding-top:60px">Сагс хоосон байна</p>`;
-      $("#cartFoot").innerHTML = "";
-      return;
-    }
-    $("#cartBody").innerHTML = items.map(({p,qty}) => `
-      <div class="line">
-        <div class="th satin">${artOf(p)}</div>
-        <div><div class="n">${esc(p.name)}</div><div class="p">${fmt(p.price)}</div>
-          <div class="qty"><button data-dec="${p.id}" aria-label="Хасах">−</button><span>${qty}</span><button data-inc="${p.id}" aria-label="Нэмэх">+</button></div></div>
-        <div style="font-weight:600">${fmt(p.price*qty)}</div>
-      </div>`).join("");
-    $("#cartFoot").innerHTML = `<div class="total"><span>Нийт</span><span>${fmt(sum)}</span></div><button class="btn" id="checkout">Захиалах</button>`;
-  }
-  function renderCheckout(){
-    const items = cartItems(), sum = items.reduce((a,x)=>a+x.qty*x.p.price,0);
-    $("#cartTitle").textContent = "Захиалга";
-    $("#cartBody").innerHTML = `
-      <label class="field">Нэр<input id="fName" autocomplete="name"></label>
-      <label class="field">Утасны дугаар<input id="fPhone" inputmode="tel" autocomplete="tel"></label>
-      <label class="field">Хүргэлтийн хаяг<textarea id="fAddr" rows="3"></textarea></label>
-      <div class="pay"><b>Төлбөрийн нөхцөл</b>
-        <div>Төлбөрийг дараах данс руу шилжүүлнэ.</div>
-        ${CONFIG.bank ? `<div>Банк: <b>${esc(CONFIG.bank)}</b></div>` : ""}
-        <div>Данс: <b>${esc(CONFIG.account)}</b></div>
-        <div>Хүлээн авагч: <b>${esc(CONFIG.accountName)}</b></div>
-        <button class="btn alt" id="copyAcc">Дансны дугаар хуулах</button>
-      </div>
-      <div class="pay"><b>Төлбөрийн баримт</b>
-        <label class="up" for="fRec"><span id="recTxt">Баримтын зураг оруулах</span></label>
-        <input type="file" id="fRec" accept="image/*" hidden>
-        <img id="recPrev" class="rec" alt="Төлбөрийн баримт" hidden>
-      </div>`;
-    receiptURL = "";
-    $("#cartFoot").innerHTML = `<div class="total"><span>Нийт</span><span>${fmt(sum)}</span></div>
-      <button class="btn" id="confirmOrder">Захиалга баталгаажуулах</button><button class="btn alt" id="backCart">Буцах</button>`;
-  }
-  function orderText(){
-    const items = cartItems(), sum = items.reduce((a,x)=>a+x.qty*x.p.price,0);
-    return ["Charms Mongolia — Захиалга","",
-      ...items.map(({p,qty}) => `• ${p.name} × ${qty} = ${fmt(p.price*qty)}`),
-      "", "Нийт: "+fmt(sum), "Данс: "+CONFIG.account+" ("+CONFIG.accountName+")"+(CONFIG.bank?", "+CONFIG.bank:""), "",
-      "Нэр: "+($("#fName")?.value||"-"), "Утас: "+($("#fPhone")?.value||"-"), "Хаяг: "+($("#fAddr")?.value||"-")].join("\n");
-  }
-  function add(id,d=1){
-    const v = (state.cart[id]||0)+d;
-    if(v<=0) delete state.cart[id]; else state.cart[id]=v;
-    save(); renderCart();
-  }
-
-  let toastT;
-  function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("on"),1800); }
-  function open(id){ $("#"+id).classList.add("on"); $("#scrim").classList.add("on"); }
-  function closeAll(){ document.querySelectorAll(".drawer").forEach(d=>d.classList.remove("on")); $("#scrim").classList.remove("on"); }
-  function setCat(c){ state.cat=c; state.q=""; $("#q").value=""; renderGrid(); }
-
-  $("#menuList").innerHTML =
-    `<a href="#top" data-close>Нүүр</a>` +
-    CATS.map(c=>`<button data-cat="${c.id}" data-close>${c.name}</button>`).join("") +
-    `<button data-cat="all" data-close>Бүх бүтээгдэхүүн</button>`;
-
-  document.addEventListener("click", e => {
-    const t = e.target.closest("button, a"); if(!t) return;
-    if(t.dataset.add){ add(+t.dataset.add); toast("Сагсанд нэмэгдлээ"); return; }
-    if(t.dataset.inc){ add(+t.dataset.inc,1); return; }
-    if(t.dataset.dec){ add(+t.dataset.dec,-1); return; }
-    if(t.dataset.cat){
-      e.preventDefault(); setCat(t.dataset.cat);
-      if(t.hasAttribute("data-close")) closeAll();
-      if(!$("#detail").hidden) location.hash = "products";
-      else $("#products").scrollIntoView({behavior:"smooth",block:"start"});
-      return;
-    }
-    if(t.hasAttribute("data-close")) closeAll();
-    switch(t.id){
-      case "openMenu": open("menu"); break;
-      case "openCart":
-      case "openCart2": renderCart(); open("cart"); break;
-      case "checkout": renderCheckout(); break;
-      case "backCart": renderCart(); break;
-      case "confirmOrder":
-        if(!$("#fName").value.trim() || !$("#fPhone").value.trim()){
-          toast("Нэр болон утсаа оруулна уу");
-          return;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asar Sport Mongolia — Спорт Барааны Дэлгүүр</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              red: '#D32F2F',
+              darkred: '#B71C1C',
+              light: '#FFF5F5'
+            }
+          }
         }
-        renderDone();
-        break;
-      case "finishOrder":
-        state.cart = {};
-        save();
-        renderCart();
-        closeAll();
-        toast("Баярлалаа!");
-        break;
-      case "closeMenu": case "closeCart": closeAll(); break;
-      case "copyAcc": {
-        const a = CONFIG.account;
-        (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(()=>toast("Данс хууллаа ✓")).catch(()=>{
-          const ta=document.createElement("textarea"); ta.value=a; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
-          try{ document.execCommand("copy"); toast("Данс хууллаа ✓"); }catch(_){ toast("Хуулж чадсангүй"); } ta.remove();
-        });
-        break; }
-      case "copyOrder": {
-        const txt = $("#orderSummaryText") ? $("#orderSummaryText").textContent : orderText();
-        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(()=>toast("Хууллаа ✓")).catch(()=>{
-          const ta=document.createElement("textarea"); ta.value=txt; ta.style.cssText="position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
-          try{ document.execCommand("copy"); toast("Хууллаа ✓"); }catch(_){ toast("Хуулж чадсангүй"); } ta.remove();
-        });
-        break; }
+      }
     }
-  });
-  $("#scrim").addEventListener("click", closeAll);
-  document.addEventListener("keydown", e => { if(e.key==="Escape") closeAll(); });
-  $("#q").addEventListener("input", e => {
-    state.q=e.target.value; state.cat="all"; renderGrid();
-    if(!$("#detail").hidden) location.hash = "products";
-    else if(state.q) $("#products").scrollIntoView({behavior:"smooth",block:"start"});
-  });
+  </script>
+  <style>
+    .ribbon-flag {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased selection:bg-red-600 selection:text-white">
 
-  const go = i => {
-    const count = slides.children.length;
-    if(!slides.clientWidth || !count) return;
-    cur = (i + count) % count;
-    slides.scrollTo({left: cur * slides.clientWidth, behavior:"smooth"});
-  };
-  slides.addEventListener("scroll", () => {
-    if(!slides.clientWidth) return;
-    cur = Math.round(slides.scrollLeft/slides.clientWidth);
-    [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===cur));
-  }, {passive:true});
-  dots.addEventListener("click", e => { const b=e.target.closest("button"); if(b) go(+b.dataset.i); });
-  $("#prev").onclick = () => go(cur-1);
-  $("#next").onclick = () => go(cur+1);
-  let auto = setInterval(()=>go(cur+1), 5000);
-  ["pointerdown","mouseenter"].forEach(ev => slides.addEventListener(ev, ()=>clearInterval(auto)));
-  slides.addEventListener("mouseleave", ()=>{ clearInterval(auto); auto=setInterval(()=>go(cur+1),5000); });
-  document.addEventListener("keydown", e => { if(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA") return; if(e.key==="ArrowRight") go(cur+1); if(e.key==="ArrowLeft") go(cur+1); });
+  <div class="min-h-screen flex flex-col max-w-5xl mx-auto bg-white shadow-sm border-x border-gray-100">
 
-  function prodCard(p){
-    const c = catOf(p.cat);
-    return `<article class="prod">
-      <a class="img satin" href="#product-${p.id}" aria-label="${esc(p.name)}">${artOf(p)}</a>
-      <div class="info"><a class="nm" href="#product-${p.id}">${esc(p.name)}</a><div class="ct">${c.name}</div>
-        <div class="row"><span class="pr">${fmt(p.price)}</span><button class="add" data-add="${p.id}">Сагслах</button></div>
-      </div></article>`;
-  }
-  function showDetail(p){
-    const c = catOf(p.cat);
-    const rel = PRODUCTS.filter(x=>x.id!==p.id).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,4);
-    $("#detail").innerHTML = `
-      <nav class="crumbs"><a href="#top">Бүтээгдэхүүн</a> / <a href="#products" data-cat="${p.cat}">${c.name}</a> / <span>${esc(p.name)}</span></nav>
-      <div class="d-wrap">
-        <div class="d-img satin">${artOf(p)}</div>
-        <div>
-          <div class="d-brand">CHARMS MONGOLIA</div>
-          <h1 class="d-title">${esc(p.name)}</h1>
-          <div class="d-price">${fmt(p.price)}</div>
-          <p class="d-desc">Дэлгэрэнгүй мэдээлэл, хэмжээ, нөөцийн талаар Messenger-ээр бидэнтэй холбогдоно уу.</p>
-          <div class="d-actions">
-            <button class="btn" data-add="${p.id}">Сагсанд нэмэх</button>
-            <button class="btn alt" id="openCart2">Сагс үзэх</button>
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100 px-4 pt-3 pb-3">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gray-900 flex items-center justify-center text-white shadow-sm group-hover:bg-brand-red transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-extrabold text-base sm:text-lg tracking-tight text-gray-900">Asar Sport</span>
+            <span class="block font-bold text-xs sm:text-sm text-brand-red tracking-wide uppercase">Mongolia</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+          <button onclick="closeProductDetail(); filterByCategory('all')" class="hover:text-brand-red transition-colors">Нүүр</button>
+          <button onclick="closeProductDetail(); scrollToSection('categories-section')" class="hover:text-brand-red transition-colors">Ангилал</button>
+          <button onclick="closeProductDetail(); scrollToSection('products-section')" class="hover:text-brand-red transition-colors">Бүх бараа</button>
+        </nav>
+
+        <button onclick="toggleDrawer('nav-drawer', true)" aria-label="Цэс нээх" class="p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 active:scale-95 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-400 pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Хайх... (пүүз, гантель, цүнх)"
+            class="w-full pl-10 pr-8 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-brand-red focus:ring-2 focus:ring-red-100 transition"
+          />
+          <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-2.5 flex items-center text-gray-400 hover:text-gray-600">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button onclick="toggleDrawer('cart-drawer', true)" aria-label="Сагс" class="p-2.5 rounded-xl border border-gray-200 text-gray-700 hover:border-brand-red hover:text-brand-red hover:bg-red-50/40 active:scale-95 transition relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span id="cart-badge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-brand-red text-white text-[11px] font-bold flex items-center justify-center shadow-sm transition-transform">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- STOREFRONT HOME VIEW -->
+    <main id="storefront-view" class="flex-1 flex flex-col">
+
+      <!-- HERO BANNER -->
+      <section class="relative w-full h-56 sm:h-72 md:h-80 overflow-hidden bg-gray-900">
+        <img
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80"
+          onerror="this.src='https://placehold.co/1200x500/1f2937/ffffff?text=Asar+Sport+Mongolia'"
+          alt="Asar Sport Mongolia Hero"
+          class="w-full h-full object-cover object-center opacity-80 scale-105"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-52 sm:w-64 bg-gradient-to-b from-brand-red to-brand-darkred text-white shadow-2xl ribbon-flag px-4 pt-4 pb-8 flex flex-col items-center text-center">
+          <div class="w-8 h-8 rounded-full border border-white/60 flex items-center justify-center mb-1.5">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="w-16 h-[1px] bg-white/40 mb-1.5"></div>
+          <h1 class="font-black text-lg sm:text-xl tracking-wider uppercase leading-none">Asar Sport</h1>
+          <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mt-1 text-red-100">Mongolia</span>
+          <p class="text-[10px] sm:text-[11px] text-white/90 mt-2 font-medium">Чанартай спорт хэрэгсэл</p>
+        </div>
+
+        <div class="absolute bottom-3 right-3 sm:bottom-5 sm:right-5">
+          <button onclick="scrollToSection('products-section')" class="bg-white/95 hover:bg-white text-gray-900 font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 transition active:scale-95">
+            <span>Шинэ бараа үзэх</span>
+            <svg class="w-4 h-4 text-brand-red" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- CATEGORIES SECTION -->
+      <section id="categories-section" class="px-4 pt-7 pb-4">
+        <h2 class="text-center text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-5">
+          Ангилал
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <button onclick="filterByCategory('men')" data-cat="men" class="cat-card group relative aspect-square rounded-2xl overflow-hidden bg-gray-100 shadow-sm border-2 border-transparent focus:outline-none transition-all">
+            <img
+              src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/400x400/374151/ffffff?text=%D0%AD%D0%A0%D0%AD%D0%93%D0%A2%D0%AD%D0%99'"
+              alt="Эрэгтэй спорт"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <span class="absolute bottom-3 inset-x-2 text-center text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase drop-shadow">
+              ЭРЭГТЭЙ
+            </span>
+          </button>
+
+          <button onclick="filterByCategory('women')" data-cat="women" class="cat-card group relative aspect-square rounded-2xl overflow-hidden bg-gray-100 shadow-sm border-2 border-transparent focus:outline-none transition-all">
+            <img
+              src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/400x400/4b5563/ffffff?text=%D0%AD%D0%9C%D0%AD%D0%93%D0%A2%D0%AD%D0%99'"
+              alt="Эмэгтэй спорт"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <span class="absolute bottom-3 inset-x-2 text-center text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase drop-shadow">
+              ЭМЭГТЭЙ
+            </span>
+          </button>
+
+          <button onclick="filterByCategory('equipment')" data-cat="equipment" class="cat-card group relative aspect-square rounded-2xl overflow-hidden bg-gray-100 shadow-sm border-2 border-transparent focus:outline-none transition-all">
+            <img
+              src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/400x400/1f2937/ffffff?text=%D0%A5%D0%AD%D0%A0%D0%AD%D0%93%D0%A1%D0%AD%D0%9B'"
+              alt="Бэлтгэлийн хэрэгсэл"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <span class="absolute bottom-3 inset-x-2 text-center text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase drop-shadow leading-tight">
+              БЭЛТГЭЛИЙН ХЭРЭГСЭЛ
+            </span>
+          </button>
+
+          <button onclick="filterByCategory('shoes')" data-cat="shoes" class="cat-card group relative aspect-square rounded-2xl overflow-hidden bg-gray-100 shadow-sm border-2 border-transparent focus:outline-none transition-all">
+            <img
+              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+              onerror="this.src='https://placehold.co/400x400/7f1d1d/ffffff?text=%D0%9F%D2%AE%D2%AE%D0%97'"
+              alt="Гутал ба пүүз"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+            <span class="absolute bottom-3 inset-x-2 text-center text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase drop-shadow">
+              ПҮҮЗ & ГУТАЛ
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PRODUCTS CATALOG SECTION -->
+      <section id="products-section" class="px-4 pt-4 pb-12 flex-1">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2">
+            <h2 id="products-heading" class="text-lg sm:text-xl font-extrabold text-gray-900">Онцлох бараанууд</h2>
+            <span id="product-count" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">8</span>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="filterByCategory('all')" data-pill="all" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-gray-900 text-white whitespace-nowrap transition">Бүгд</button>
+            <button onclick="filterByCategory('men')" data-pill="men" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition">Эрэгтэй</button>
+            <button onclick="filterByCategory('women')" data-pill="women" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition">Эмэгтэй</button>
+            <button onclick="filterByCategory('equipment')" data-pill="equipment" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition">Хэрэгсэл</button>
+            <button onclick="filterByCategory('shoes')" data-pill="shoes" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition">Пүүз</button>
           </div>
         </div>
-      </div>
-      <div class="title"><h3 style="font-family:var(--sans)">Төстэй бараа</h3></div>
-      <section class="grid">${rel.map(prodCard).join("")}</section>
-      <div style="height:90px"></div>
-      <a class="back" href="#products" aria-label="Дэлгүүр рүү буцах"><b>‹</b><span>Дэлгүүр</span></a>`;
-  }
-  function route(){
-    const m = location.hash.match(/^#product-(\d+)$/);
-    const p = m && PRODUCTS.find(x=>x.id==m[1]);
-    if(p){
-      showDetail(p); $("#detail").hidden=false; $("#top").hidden=true;
-      document.title = p.name+" — Charms Mongolia"; window.scrollTo(0,0);
-    } else {
-      $("#detail").hidden=true; $("#top").hidden=false; document.title="Charms Mongolia";
-      if(location.hash==="#products") setTimeout(()=>$("#products").scrollIntoView(),0);
-      else if(!location.hash || location.hash==="#top") window.scrollTo(0,0);
-    }
-  }
 
-  let receiptURL = "";
-  document.addEventListener("change", e => {
-    if(e.target.id !== "fRec") return;
-    const f = e.target.files && e.target.files[0];
-    if(!f) return;
-    if(!f.type.startsWith("image/")){ toast("Зураг сонгоно уу"); return; }
-    if(receiptURL) URL.revokeObjectURL(receiptURL);
-    receiptURL = URL.createObjectURL(f);
-    const img = $("#recPrev"); img.src = receiptURL; img.hidden = false;
-    $("#recTxt").textContent = "Баримт сонгогдлоо ✓ (солих бол дахин дарна уу)";
-  });
-  function renderDone(){
-    const txt = orderText();
-    $("#cartTitle").textContent = "Захиалга";
-    $("#cartBody").innerHTML = `
-      <div class="pay"><b>Захиалга бэлэн боллоо ✓</b>
-        <div>Энэ хуудаснаас баримт автоматаар илгээгддэггүй. Захиалгын мэдээлэл болон баримтын зургаа манай Messenger-ээр илгээж баталгаажуулна уу.</div>
-        <button class="btn alt" id="copyOrder">Захиалгын мэдээлэл хуулах</button>
-      </div>
-      ${receiptURL ? `<img class="rec" src="${receiptURL}" alt="Төлбөрийн баримт">` : ""}
-      <pre class="ord" id="orderSummaryText">${esc(txt)}</pre>`;
-    const fb = CONFIG.facebook ? (/^https?:/.test(CONFIG.facebook) ? CONFIG.facebook : "https://"+CONFIG.facebook) : "";
-    $("#cartFoot").innerHTML = (fb ? `<a class="btn" href="${esc(fb)}" target="_blank" rel="noopener">Messenger руу очих</a>` : "") + `<button class="btn alt" id="finishOrder">Дуусгах (Сагс хоослох)</button>`;
-  }
-  addEventListener("hashchange", route);
+        <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
 
-  function isValidProducts(arr){
-    return Array.isArray(arr) && arr.length > 0 && arr.every(p => p && p.id != null && p.name && Number(p.price) >= 0);
-  }
-  function applyPayload(j){
-    if(!j || typeof j !== "object") return;
-    if(j.settings && typeof j.settings === "object"){
-      for(const k of ["bank","account","accountName","phone","facebook","instagram"]){
-        if(typeof j.settings[k] === "string") CONFIG[k] = j.settings[k];
+        <div id="empty-state" class="hidden py-12 text-center">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </div>
+          <p class="text-gray-600 font-semibold text-sm">Хайлтад тохирох бараа олдсонгүй</p>
+          <button onclick="resetFilters()" class="mt-3 text-xs font-bold text-brand-red hover:underline">Бүх барааг харах</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FULL-PAGE PRODUCT DETAIL VIEW -->
+    <section id="product-detail-view" class="hidden flex-1 bg-white pb-16 animate-fade-in">
+      <div class="px-4 py-3 border-b border-gray-100 bg-gray-50/80 flex items-center justify-between gap-3">
+        <button
+          onclick="closeProductDetail()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-gray-900 hover:border-brand-red hover:text-brand-red font-bold text-xs sm:text-sm shadow-2xs transition active:scale-95 shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Буцах</span>
+        </button>
+
+        <nav class="flex items-center justify-end flex-wrap gap-1.5 text-xs text-gray-500 min-w-0">
+          <button onclick="closeProductDetail()" class="hover:text-brand-red font-medium transition hidden sm:inline">Бүтээгдэхүүн</button>
+          <span class="hidden sm:inline">/</span>
+          <button id="detail-breadcrumb-cat" onclick="closeProductDetail()" class="hover:text-brand-red font-medium transition truncate">Ангилал</button>
+          <span>/</span>
+          <span id="detail-breadcrumb-name" class="text-gray-900 font-semibold truncate max-w-[130px] sm:max-w-xs">Барааны нэр</span>
+        </nav>
+      </div>
+
+      <div id="product-detail-container" class="px-4 pt-4 max-w-4xl mx-auto"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 px-4 py-6 mt-auto text-center">
+      <p class="text-xs">© 2026 Asar Sport Mongolia. Бүх эрх хуулиар хамгаалагдсан.</p>
+    </footer>
+  </div>
+
+  <!-- SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="nav-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleDrawer('nav-drawer', false)" class="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+    <div class="relative ml-auto w-72 max-w-[82vw] h-full bg-white shadow-2xl flex flex-col p-5 animate-fade-in">
+      <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+        <span class="font-extrabold text-base text-gray-900">Asar Sport Mongolia</span>
+        <button onclick="toggleDrawer('nav-drawer', false)" class="p-2 rounded-xl text-gray-500 hover:bg-gray-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="py-4 space-y-1.5 flex-1">
+        <button onclick="closeProductDetail(); filterByCategory('all'); toggleDrawer('nav-drawer', false)" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-gray-800 hover:bg-red-50 hover:text-brand-red transition">Бүх бараа</button>
+        <button onclick="closeProductDetail(); filterByCategory('men'); toggleDrawer('nav-drawer', false)" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-gray-800 hover:bg-red-50 hover:text-brand-red transition">Эрэгтэй спорт хувцас</button>
+        <button onclick="closeProductDetail(); filterByCategory('women'); toggleDrawer('nav-drawer', false)" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-gray-800 hover:bg-red-50 hover:text-brand-red transition">Эмэгтэй спорт хувцас</button>
+        <button onclick="closeProductDetail(); filterByCategory('equipment'); toggleDrawer('nav-drawer', false)" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-gray-800 hover:bg-red-50 hover:text-brand-red transition">Бэлтгэлийн хэрэгсэл</button>
+        <button onclick="closeProductDetail(); filterByCategory('shoes'); toggleDrawer('nav-drawer', false)" class="w-full text-left px-3 py-2.5 rounded-xl font-semibold text-sm text-gray-800 hover:bg-red-50 hover:text-brand-red transition">Пүүз & Гутал</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT SHOPPING CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleDrawer('cart-drawer', false)" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative ml-auto w-full max-w-md h-full bg-white shadow-2xl flex flex-col animate-fade-in">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+        <div class="flex items-center gap-2">
+          <h3 class="font-extrabold text-lg text-gray-900">Таны сагс</h3>
+          <span id="drawer-cart-count" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-brand-red">0 бараа</span>
+        </div>
+        <button onclick="toggleDrawer('cart-drawer', false)" class="p-2 rounded-xl text-gray-500 hover:bg-gray-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div id="cart-footer" class="p-5 border-t border-gray-100 bg-gray-50/70 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-gray-600 font-medium">Хүргэлт:</span>
+          <span id="cart-delivery-label" class="font-bold text-emerald-600">Үнэгүй (300,000₮-өөс дээш)</span>
+        </div>
+        <div class="flex items-center justify-between text-base">
+          <span class="font-bold text-gray-900">Нийт дүн:</span>
+          <span id="cart-total-price" class="font-black text-xl text-brand-red">0₮</span>
+        </div>
+        <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-brand-red hover:bg-brand-darkred text-white font-extrabold text-sm shadow-lg shadow-red-600/20 transition active:scale-[0.99]">
+          Захиалга өгөх & Төлбөр төлөх
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & PAYMENT MODAL (428025046 Б.Тэмүүжин) -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden animate-fade-in">
+        <div class="bg-gray-900 text-white px-6 py-4 flex items-center justify-between">
+          <div>
+            <h3 class="font-extrabold text-lg">Захиалга баталгаажуулах</h3>
+            <p class="text-xs text-gray-400">Asar Sport Mongolia — Төлбөр ба Хүргэлт</p>
+          </div>
+          <button onclick="closeCheckoutModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-gray-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="checkout-form" onsubmit="submitOrder(event)" class="p-6 space-y-5">
+          <div class="space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500">1. Хүргэлтийн мэдээлэл</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Захиалагчийн нэр *</label>
+                <input id="cust-name" type="text" required placeholder="Жишээ: Бат-Эрдэнэ" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Утасны дугаар *</label>
+                <input id="cust-phone" type="tel" required oninput="updateTransferNote()" placeholder="Жишээ: 99112233" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Хүргэлтийн хаяг *</label>
+              <textarea id="cust-address" rows="2" required placeholder="Дүүрэг, хороо, байр, тоот..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-brand-red"></textarea>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-500">2. Төлбөр төлөх (Дансаар шилжүүлэх)</h4>
+            <div class="rounded-2xl bg-red-50/70 border-2 border-brand-red/30 p-4 space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-red-200/60">
+                <span class="text-xs font-semibold text-gray-600">Төлөх нийт дүн:</span>
+                <span id="checkout-amount" class="text-lg font-black text-brand-red">0₮</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-red-100 shadow-2xs">
+                <div>
+                  <span class="block text-[11px] font-semibold text-gray-400">Дансны дугаар</span>
+                  <span id="account-number-text" class="text-base sm:text-lg font-black text-gray-900 tracking-wider">428025046</span>
+                </div>
+                <button type="button" onclick="copyAccountNumber()" class="px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-brand-red text-white text-xs font-bold flex items-center gap-1.5 transition active:scale-95">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Хуулах</span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between bg-white px-3 py-2.5 rounded-xl border border-red-100">
+                <span class="text-xs font-semibold text-gray-500">Хүлээн авагч:</span>
+                <span class="text-sm font-extrabold text-gray-900">Б.Тэмүүжин</span>
+              </div>
+
+              <div class="flex items-center justify-between bg-white px-3 py-2.5 rounded-xl border border-red-100">
+                <span class="text-xs font-semibold text-gray-500">Гүйлгээний утга:</span>
+                <span id="transfer-note" class="text-xs sm:text-sm font-bold text-brand-red">ASAR-8492 (Утасны дугаар)</span>
+              </div>
+
+              <p class="text-[11px] text-gray-600 leading-relaxed">
+                * Та дээрх <strong>428025046 (Б.Тэмүүжин)</strong> данс руу гүйлгээний утга дээр утасны дугаараа бичиж шилжүүлсний дараа доорх товчийг дарна уу.
+              </p>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-red hover:bg-brand-darkred text-white font-extrabold text-sm shadow-lg shadow-red-600/25 transition active:scale-[0.99]">
+            Төлбөр төлсөн — Захиалга баталгаажуулах
+          </button>
+        </form>
+
+        <div id="order-success-view" class="hidden p-8 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h4 class="text-xl font-black text-gray-900">Захиалга амжилттай бүртгэгдлээ!</h4>
+          <p class="text-sm text-gray-600">
+            Баярлалаа! Таны захиалгыг хүлээн авлаа. Бид төлбөр шалгаад таны утсаар холбогдон хүргэлтийг эхлүүлэх болно.
+          </p>
+          <div id="order-receipt-box" class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-left text-xs space-y-1.5"></div>
+          <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-2xl bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm transition">
+            Дэлгүүр рүү буцах
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-gray-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-semibold">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Амжилттай</span>
+  </div>
+
+  <script>
+    const PRODUCTS_STORAGE_KEY = 'asar_sport_products_shared_v1';
+    const ORDERS_STORAGE_KEY = 'asar_sport_orders_shared_v1';
+    const FREE_DELIVERY_THRESHOLD = 300000;
+
+    const CATEGORY_LABELS = {
+      men: 'Эрэгтэй',
+      women: 'Эмэгтэй',
+      equipment: 'Бэлтгэлийн хэрэгсэл',
+      shoes: 'Пүүз & Гутал'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: "Asar Pro Гүйлтийн Пүүз", category: "shoes", categoryLabel: "Пүүз & Гутал", price: 185000, qty: 12, stock: "Бэлэн байгаа", sizes: ["39", "40", "41", "42", "43"], image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80", badge: "Хит бараа", description: "Хөнгөн жинтэй, амьсгалдаг материалтай, өдөр тутмын гүйлт болон фитнесс бэлтгэлд тохиромжтой пүүз." },
+      { id: 2, name: "Эрэгтэй Бэлтгэлийн Хослол", category: "men", categoryLabel: "Эрэгтэй", price: 145000, qty: 15, stock: "Бэлэн байгаа", sizes: ["M", "L", "XL", "2XL"], image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80", badge: "Шинэ", description: "Хөлс сайн гадагшлуулдаг суналттай даавуун материалтай эрэгтэй спорт хослол." },
+      { id: 3, name: "Эмэгтэй Фитнесс Леггинс & Топ", category: "women", categoryLabel: "Эмэгтэй", price: 115000, qty: 10, stock: "Бэлэн байгаа", sizes: ["S", "M", "L"], image: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=600&q=80", badge: "Онцлох", description: "Биед эвтэйхэн, өндөр суудалтай йог болон фитнессийн хослол." },
+      { id: 4, name: "Тохируулгатай Гантель (20кг)", category: "equipment", categoryLabel: "Бэлтгэлийн хэрэгсэл", price: 165000, qty: 8, stock: "Бэлэн байгаа", sizes: ["20 кг"], image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80", badge: "Бэлэн", description: "Гэрийн нөхцөлд хүчний бэлтгэл хийхэд зориулсан зэвэрдэггүй ган бариултай гантелийн иж бүрдэл." },
+      { id: 5, name: "Мэргэжлийн Сагсан Бөмбөг", category: "equipment", categoryLabel: "Бэлтгэлийн хэрэгсэл", price: 78000, qty: 14, stock: "Бэлэн байгаа", sizes: ["Size 7"], image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=600&q=80", badge: "", description: "Заал болон гадаа талбайд тоглох боломжтой, барьц сайтай арьсан бөмбөг." },
+      { id: 6, name: "Эрэгтэй Хөлс Шингээгч Подволк", category: "men", categoryLabel: "Эрэгтэй", price: 48000, qty: 20, stock: "Бэлэн байгаа", sizes: ["M", "L", "XL"], image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80", badge: "", description: "Хурдан хатдаг Dry-Fit технологийн эрэгтэй бэлтгэлийн цамц." },
+      { id: 7, name: "Эмэгтэй Гүйлтийн Хөнгөн Пүүз", category: "women", categoryLabel: "Эмэгтэй", price: 172000, qty: 9, stock: "Бэлэн байгаа", sizes: ["36", "37", "38", "39"], image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80", badge: "Хит бараа", description: "Зөөлөн ултай, хөл ядраахгүй загварлаг эмэгтэй спорт пүүз." },
+      { id: 8, name: "Хальтирдаггүй Йогийн Гудас", category: "equipment", categoryLabel: "Бэлтгэлийн хэрэгсэл", price: 55000, qty: 16, stock: "Бэлэн байгаа", sizes: ["183x61см (8мм)"], image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&w=600&q=80", badge: "", description: "Байгальд ээлтэй TPE материалтай, үүрэх оосортой зузаан дасгалын гудас." }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+      if (!saved) {
+        localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+        return DEFAULT_PRODUCTS;
       }
-      applyConfig();
-    }
-    if(Array.isArray(j.hero) && j.hero.length){
-      HERO = DEF_HERO.map(def => {
-        const found = j.hero.find(x => x && x.id === def.id);
-        return found ? { ...def, ...found } : { ...def };
+      return JSON.parse(saved).map(p => {
+        const q = typeof p.qty === 'number' ? p.qty : (p.stock === 'Дууссан' ? 0 : 10);
+        return {
+          ...p,
+          qty: q,
+          stock: q > 0 ? 'Бэлэн байгаа' : 'Дууссан'
+        };
       });
-      renderHero();
     }
-    if(isValidProducts(j.products)){
-      PRODUCTS = j.products.map(p => ({
-        ...p,
-        id: p.id,
-        name: String(p.name),
-        price: Number(p.price) || 0,
-        cat: CATS.some(c => c.id === p.cat) ? p.cat : "necklace"
-      }));
-      renderGrid();
-      renderCart();
-      route();
+
+    function isProductAvailable(product) {
+      return Number(product.qty ?? 1) > 0 && product.stock !== 'Дууссан';
     }
-  }
-  function loadFromLocal(){
-    try{
-      const raw = localStorage.getItem("cm-admin-data");
-      if(raw){
-        const parsed = JSON.parse(raw);
-        if(parsed){
-          applyPayload(parsed);
-        }
+
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let cart = JSON.parse(localStorage.getItem('asar_sport_cart') || '[]');
+    let currentOrderCode = 'ASAR-' + Math.floor(1000 + Math.random() * 9000);
+
+    function formatPrice(amount) {
+      return Number(amount).toLocaleString('en-US') + '₮';
+    }
+
+    function saveCart() {
+      localStorage.setItem('asar_sport_cart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function renderProducts() {
+      const productsList = getProducts();
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countBadge = document.getElementById('product-count');
+      const heading = document.getElementById('products-heading');
+
+      const filtered = productsList.filter(p => {
+        const catLabel = p.categoryLabel || CATEGORY_LABELS[p.category] || p.category;
+        const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                              catLabel.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      const titles = {
+        all: 'Онцлох бараанууд',
+        men: 'Эрэгтэй спорт бараа',
+        women: 'Эмэгтэй спорт бараа',
+        equipment: 'Бэлтгэлийн хэрэгсэл',
+        shoes: 'Пүүз & Гутал'
+      };
+      heading.textContent = searchQuery ? `"${searchQuery}" хайлтын илэрц` : (titles[currentCategory] || 'Онцлох бараанууд');
+      countBadge.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
       }
-    }catch(e){}
-  }
-  function applyConfig(){
-    const cs = [];
-    if(CONFIG.phone) cs.push("Утас: "+esc(CONFIG.phone));
-    if(CONFIG.facebook) cs.push("Facebook: "+esc(CONFIG.facebook));
-    if(CONFIG.instagram) cs.push("Instagram: "+esc(CONFIG.instagram));
-    $("#contact").innerHTML = cs.length ? cs.join(" · ") : "";
-    if(CONFIG.facebook){
-      const c=$("#chat");
-      c.href=/^https?:/.test(CONFIG.facebook)?CONFIG.facebook:"https://"+CONFIG.facebook;
-      c.target="_blank";
-      c.rel="noopener";
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const catLabel = product.categoryLabel || CATEGORY_LABELS[product.category] || product.category;
+        const available = isProductAvailable(product);
+        const defaultSize = (product.sizes && product.sizes[0]) || 'Стандарт';
+
+        return `
+          <div class="group bg-white rounded-2xl border border-gray-100 shadow-2xs hover:shadow-md transition-all flex flex-col overflow-hidden ${!available ? 'opacity-75' : ''}">
+            <div onclick="openProductDetail(${product.id})" class="relative aspect-square bg-gray-100 overflow-hidden cursor-pointer">
+              <img
+                src="${product.image}"
+                onerror="this.src='https://placehold.co/400x400/f3f4f6/111827?text=Asar+Sport'"
+                alt="${product.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              ${!available ? `
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-gray-900 text-white text-[10px] font-bold uppercase tracking-wide shadow-xs">
+                  Дууссан
+                </span>
+              ` : (product.badge ? `
+                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-brand-red text-white text-[10px] font-bold uppercase tracking-wide shadow-xs">
+                  ${product.badge}
+                </span>
+              ` : '')}
+            </div>
+
+            <div class="p-3 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-medium text-gray-400">${catLabel}</span>
+                <h3 onclick="openProductDetail(${product.id})" class="font-bold text-xs sm:text-sm text-gray-900 line-clamp-2 mt-0.5 cursor-pointer hover:text-brand-red transition">
+                  ${product.name}
+                </h3>
+              </div>
+
+              <div class="mt-3 pt-2.5 border-t border-gray-50 flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm sm:text-base text-gray-900">${formatPrice(product.price)}</span>
+                ${!available ? `
+                  <span class="text-[11px] font-semibold text-gray-400">Нөөцгүй</span>
+                ` : `
+                  <button
+                    onclick="addToCart(${product.id}, '${defaultSize}')"
+                    aria-label="Сагсанд хийх"
+                    class="px-2.5 py-1.5 rounded-xl bg-gray-900 hover:bg-brand-red text-white text-xs font-bold flex items-center gap-1 transition active:scale-95"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span>Сагс</span>
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
-  }
 
-  applyConfig();
-  renderHero();
-  loadFromLocal();
-  renderGrid();
-  renderCart();
-  route();
+    function filterByCategory(category) {
+      closeProductDetail();
+      currentCategory = category;
 
-  window.addEventListener("storage", e => {
-    if(e.key === "cm-admin-data") loadFromLocal();
-  });
+      document.querySelectorAll('.cat-card').forEach(card => {
+        if (card.dataset.cat === category) {
+          card.classList.add('border-brand-red', 'ring-2', 'ring-red-200');
+          card.classList.remove('border-transparent');
+        } else {
+          card.classList.remove('border-brand-red', 'ring-2', 'ring-red-200');
+          card.classList.add('border-transparent');
+        }
+      });
 
-  fetch("products.json", {cache:"no-store"})
-    .then(r => r.ok ? r.json() : null)
-    .then(j => {
-      if(!j || typeof j !== "object") return;
-      applyPayload(j);
-    })
-    .catch(() => {});
-})();
-</script>
+      document.querySelectorAll('.filter-pill').forEach(pill => {
+        if (pill.dataset.pill === category) {
+          pill.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-gray-900 text-white whitespace-nowrap transition';
+        } else {
+          pill.className = 'filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 whitespace-nowrap transition';
+        }
+      });
+
+      renderProducts();
+      if (category !== 'all') {
+        scrollToSection('products-section');
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      if (searchQuery) {
+        closeProductDetail();
+      }
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchQuery) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      handleSearch('');
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      closeProductDetail();
+      clearSearch();
+      filterByCategory('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSection(id) {
+      closeProductDetail();
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function addToCart(productId, size, qty = 1) {
+      const product = getProducts().find(p => p.id === productId);
+      if (!product || !isProductAvailable(product)) return;
+
+      const maxQty = Number(product.qty || 1);
+      const defaultSize = (product.sizes && product.sizes[0]) || 'Стандарт';
+      const chosenSize = size || defaultSize;
+
+      const existingIndex = cart.findIndex(item => item.id === productId && item.size === chosenSize);
+      if (existingIndex > -1) {
+        cart[existingIndex].qty = Math.min(maxQty, cart[existingIndex].qty + qty);
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          size: chosenSize,
+          qty: Math.min(maxQty, qty)
+        });
+      }
+
+      saveCart();
+      showToast(`"${product.name}" сагсанд нэмэгдлээ`);
+    }
+
+    function updateQty(index, delta) {
+      if (!cart[index]) return;
+      const product = getProducts().find(p => p.id === cart[index].id);
+      const maxQty = product ? Number(product.qty || 1) : 99;
+      const nextQty = cart[index].qty + delta;
+      if (nextQty <= 0) {
+        cart.splice(index, 1);
+      } else {
+        cart[index].qty = Math.min(maxQty, nextQty);
+      }
+      saveCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+    }
+
+    function getCartTotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('cart-badge');
+      const drawerCount = document.getElementById('drawer-cart-count');
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+      const totalPriceEl = document.getElementById('cart-total-price');
+      const deliveryLabel = document.getElementById('cart-delivery-label');
+
+      badge.textContent = totalItems;
+      drawerCount.textContent = `${totalItems} бараа`;
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mb-3">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <p class="font-bold text-gray-800 text-sm">Таны сагс хоосон байна</p>
+            <p class="text-xs text-gray-500 mt-1">Таалагдсан спорт бараагаа сагсандаа нэмээрэй.</p>
+            <button onclick="toggleDrawer('cart-drawer', false)" class="mt-4 px-5 py-2.5 rounded-xl bg-gray-900 text-white text-xs font-bold">
+              Бараа үзэх
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      const subtotal = getCartTotal();
+      totalPriceEl.textContent = formatPrice(subtotal);
+      deliveryLabel.textContent = subtotal >= FREE_DELIVERY_THRESHOLD
+        ? 'Үнэгүй (300,000₮ босго давсан)'
+        : 'Хүргэлт үнэгүй • 300,000₮ босго';
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl border border-gray-100 bg-white shadow-2xs">
+          <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/f3f4f6/111827?text=Sport'" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-gray-100 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-xs sm:text-sm text-gray-900 truncate">${item.name}</h4>
+            <span class="inline-block text-[11px] font-semibold text-gray-500 bg-gray-100 px-2 py-0.5 rounded-md mt-0.5">Хэмжээ: ${item.size}</span>
+            <div class="font-extrabold text-sm text-brand-red mt-1">${formatPrice(item.price * item.qty)}</div>
+          </div>
+          <div class="flex flex-col items-end gap-2">
+            <button onclick="removeFromCart(${idx})" class="text-gray-400 hover:text-red-600 p-1" aria-label="Устгах">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+            <div class="flex items-center gap-1.5 bg-gray-100 rounded-lg p-0.5">
+              <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-md bg-white text-gray-700 font-bold text-xs shadow-2xs hover:bg-gray-50">-</button>
+              <span class="w-5 text-center text-xs font-bold">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-md bg-white text-gray-700 font-bold text-xs shadow-2xs hover:bg-gray-50">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      toggleDrawer('cart-drawer', false);
+
+      currentOrderCode = 'ASAR-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('checkout-amount').textContent = formatPrice(getCartTotal());
+      updateTransferNote();
+
+      document.getElementById('checkout-form').classList.remove('hidden');
+      document.getElementById('order-success-view').classList.add('hidden');
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+    }
+
+    function updateTransferNote() {
+      const phoneInput = document.getElementById('cust-phone').value.trim();
+      const noteEl = document.getElementById('transfer-note');
+      noteEl.textContent = phoneInput ? `${currentOrderCode} (${phoneInput})` : `${currentOrderCode} (Утасны дугаар)`;
+    }
+
+    function copyAccountNumber() {
+      const accNum = '428025046';
+      const tempInput = document.createElement('input');
+      tempInput.value = accNum;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Дансны дугаар (428025046) хуулагдлаа');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const total = getCartTotal();
+
+      // Deduct ordered quantities from shared products storage
+      const updatedProducts = getProducts().map(prod => {
+        const orderedQty = cart
+          .filter(item => item.id === prod.id)
+          .reduce((sum, item) => sum + Number(item.qty || 0), 0);
+        if (orderedQty > 0) {
+          const nextQty = Math.max(0, Number(prod.qty || 0) - orderedQty);
+          return {
+            ...prod,
+            qty: nextQty,
+            stock: nextQty > 0 ? 'Бэлэн байгаа' : 'Дууссан'
+          };
+        }
+        return prod;
+      });
+      localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(updatedProducts));
+
+      const existingOrders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+      existingOrders.unshift({
+        id: Date.now(),
+        code: currentOrderCode,
+        customerName: name,
+        phone: phone,
+        address: address,
+        items: [...cart],
+        total: total,
+        status: 'Хүлээгдэж буй',
+        date: new Date().toLocaleString('mn-MN')
+      });
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existingOrders));
+
+      const receiptBox = document.getElementById('order-receipt-box');
+      receiptBox.innerHTML = `
+        <div class="flex justify-between"><span class="text-gray-500">Захиалгын дугаар:</span><span class="font-bold text-gray-900">${currentOrderCode}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Захиалагч:</span><span class="font-bold text-gray-900">${name} (${phone})</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Хүлээн авах данс:</span><span class="font-bold text-gray-900">428025046 (Б.Тэмүүжин)</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Нийт төлбөр:</span><span class="font-extrabold text-brand-red">${formatPrice(total)}</span></div>
+        <div class="pt-1 border-t border-gray-200 text-gray-600"><span class="font-semibold">Хаяг:</span> ${address}</div>
+      `;
+
+      cart = [];
+      saveCart();
+      renderProducts();
+      document.getElementById('checkout-form').reset();
+      document.getElementById('checkout-form').classList.add('hidden');
+      document.getElementById('order-success-view').classList.remove('hidden');
+    }
+
+    let selectedDetailSize = '';
+    let selectedDetailQty = 1;
+
+    function openProductDetail(productId) {
+      const product = getProducts().find(p => p.id === productId);
+      if (!product) return;
+
+      const catLabel = product.categoryLabel || CATEGORY_LABELS[product.category] || product.category;
+      const sizes = (product.sizes && product.sizes.length) ? product.sizes : ['Стандарт'];
+      const available = isProductAvailable(product);
+
+      selectedDetailSize = sizes[0];
+      selectedDetailQty = 1;
+
+      const catBtn = document.getElementById('detail-breadcrumb-cat');
+      catBtn.textContent = catLabel;
+      catBtn.onclick = () => {
+        closeProductDetail();
+        filterByCategory(product.category);
+      };
+      document.getElementById('detail-breadcrumb-name').textContent = product.name;
+
+      const container = document.getElementById('product-detail-container');
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
+          <div class="relative aspect-[4/4.3] w-full rounded-2xl overflow-hidden bg-gray-100 shadow-md border border-gray-100">
+            <img
+              src="${product.image}"
+              onerror="this.src='https://placehold.co/600x650/f3f4f6/111827?text=Asar+Sport'"
+              alt="${product.name}"
+              class="w-full h-full object-cover"
+            />
+            ${!available ? `
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-gray-900 text-white text-xs font-bold uppercase tracking-wider shadow">
+                Дууссан
+              </span>
+            ` : (product.badge ? `
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-brand-red text-white text-xs font-bold uppercase tracking-wider shadow">
+                ${product.badge}
+              </span>
+            ` : '')}
+          </div>
+
+          <div class="space-y-5 pt-1">
+            <div>
+              <span class="block text-xs font-extrabold uppercase tracking-[0.18em] text-amber-600 mb-1.5">
+                ASAR SPORT • ${catLabel}
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-black text-gray-900 leading-tight tracking-tight">
+                ${product.name}
+              </h1>
+              <div class="text-2xl sm:text-3xl font-extrabold text-gray-900 mt-2.5">
+                ${formatPrice(product.price)}
+              </div>
+            </div>
+
+            <hr class="border-gray-100">
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-gray-700">Хэмжээ сонгох</span>
+                <span id="selected-size-label" class="text-xs font-bold text-brand-red">${selectedDetailSize}</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${sizes.map((size, idx) => `
+                  <button
+                    type="button"
+                    onclick="selectDetailSize(this, '${size}')"
+                    class="detail-size-btn min-w-[48px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition ${idx === 0 ? 'border-gray-900 bg-gray-900 text-white shadow-xs' : 'border-gray-200 bg-white text-gray-800 hover:border-gray-400'}"
+                  >
+                    ${size}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 pt-1">
+              <div class="flex items-center border border-gray-200 rounded-2xl bg-gray-50 p-1">
+                <button type="button" onclick="changeDetailQty(-1)" class="w-10 h-10 rounded-xl bg-white text-gray-800 font-extrabold text-base shadow-2xs hover:bg-gray-100 transition">-</button>
+                <span id="detail-qty-val" class="w-10 text-center font-extrabold text-sm text-gray-900">1</span>
+                <button type="button" onclick="changeDetailQty(1, ${Number(product.qty || 1)})" class="w-10 h-10 rounded-xl bg-white text-gray-800 font-extrabold text-base shadow-2xs hover:bg-gray-100 transition">+</button>
+              </div>
+
+              ${!available ? `
+                <button disabled class="flex-1 py-3.5 px-5 rounded-2xl bg-gray-300 text-gray-500 font-extrabold text-sm cursor-not-allowed">
+                  Нөөц дууссан
+                </button>
+              ` : `
+                <button
+                  type="button"
+                  onclick="addToCart(${product.id}, selectedDetailSize, selectedDetailQty)"
+                  class="flex-1 py-3.5 px-5 rounded-2xl bg-brand-red hover:bg-brand-darkred text-white font-extrabold text-sm shadow-lg shadow-red-600/20 flex items-center justify-center gap-2 transition active:scale-[0.99]"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                  <span>Сагсанд нэмэх</span>
+                </button>
+              `}
+            </div>
+
+            <div class="pt-3 space-y-3">
+              <div class="p-4 rounded-2xl bg-gray-50 border border-gray-100 space-y-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-800">Бүтээгдэхүүний тайлбар</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${product.description || ''}</p>
+              </div>
+
+              <div class="flex items-center gap-2.5 text-xs text-gray-600 px-1">
+                <span class="w-2 h-2 rounded-full ${!available ? 'bg-gray-400' : 'bg-emerald-500'}"></span>
+                <span>${!available ? 'Одоогоор дууссан' : 'Бэлэн байгаа • Хүргэлт үнэгүй • 300,000₮ босго'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('storefront-view').classList.add('hidden');
+      document.getElementById('product-detail-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeProductDetail() {
+      document.getElementById('product-detail-view').classList.add('hidden');
+      document.getElementById('storefront-view').classList.remove('hidden');
+    }
+
+    function selectDetailSize(btn, size) {
+      selectedDetailSize = size;
+      document.getElementById('selected-size-label').textContent = size;
+      document.querySelectorAll('.detail-size-btn').forEach(b => {
+        b.className = 'detail-size-btn min-w-[48px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition border-gray-200 bg-white text-gray-800 hover:border-gray-400';
+      });
+      btn.className = 'detail-size-btn min-w-[48px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition border-gray-900 bg-gray-900 text-white shadow-xs';
+    }
+
+    function changeDetailQty(delta, maxQty = 99) {
+      selectedDetailQty = Math.min(maxQty, Math.max(1, selectedDetailQty + delta));
+      document.getElementById('detail-qty-val').textContent = selectedDetailQty;
+    }
+
+    function toggleDrawer(id, show) {
+      const el = document.getElementById(id);
+      if (show) {
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === PRODUCTS_STORAGE_KEY) {
+        renderProducts();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
 </body>
 </html>
